@@ -1,0 +1,20 @@
+name: Luxor Sandbox flange spec
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  luxor-sandbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Luxor Sandbox SDK
+        run: npm install @luxorai/sandbox
+      - name: Compute Atom8 flange spec inside Luxor Sandbox
+        env:
+          LUXOR_API_KEY: ${{ secrets.LUXOR_API_KEY }}
+        run: node run.mjs
